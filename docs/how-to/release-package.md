@@ -1,15 +1,19 @@
-# Releasing
+# Release the package
 
-## Readiness
+Prepare, publish, verify, or recover a package release within the user's approved operation.
 
-1. Identify the requested operation and its approval under [AGENTS.md](../AGENTS.md#authorization). Preparation, merge, publication, and recovery are separate effects.
-2. Read [release.yml](../.github/workflows/release.yml), [release.json](../release.json), [.manifest.json](../.manifest.json), and lifecycle scripts in [package.json](../package.json). Use these files for current release configuration, not as proof of publication.
+## Before you start
+
+1. Identify the requested operation and its approval under root [AGENTS.md](../../AGENTS.md#scope-and-authority). Preparation, merge, publication, and recovery are separate effects.
+2. Read [release.yml](../../.github/workflows/release.yml), [release.json](../../release.json), [.manifest.json](../../.manifest.json), and lifecycle scripts in [package.json](../../package.json). Use these files for current release configuration, not as proof of publication.
 3. Within approved access, inspect hosted permissions, required-check behavior, npm trusted-publisher configuration, and existing GitHub release/tag and npm version/dist-tag state. Declared workflow permissions do not prove hosted access or publishing trust.
-4. For publication, establish the candidate version and source SHA. Require successful validation for that SHA under [validate.yml](../.github/workflows/validate.yml) and the review procedure in [CONTRIBUTING.md](../CONTRIBUTING.md#pull-requests). The release workflow does not run `pnpm check` or enforce a review gate itself.
+4. For publication, establish the candidate version and source SHA. Require successful validation for that SHA under [validate.yml](../../.github/workflows/validate.yml) and the review procedure in [CONTRIBUTING](../../CONTRIBUTING.md#pull-requests). The release workflow does not run `pnpm check` or enforce a review gate itself.
 
 Stop before dispatch when a required prerequisite is missing or unverified. Report the gap; do not infer readiness or change protections or credentials to bypass it.
 
-## Prepare And Publish
+## Procedure
+
+### Prepare and publish
 
 Both operations require dispatch on `main`. Use only the operation authorized by the user.
 
@@ -22,20 +26,9 @@ Both operations require dispatch on `main`. Use only the operation authorized by
 - The npm job checks out the release action's output SHA, not an arbitrary current `main`. It publishes publicly with provenance and moves `latest`.
 - A successful release-creation job or skipped npm job does not prove publication.
 
-## Publication Verification
+### Recovery
 
-Record the run URL and attempt, operation, release version/tag, and release output SHA. Then compare:
-
-- **Source:** the reviewed candidate, resolved tag commit, and actual release output SHA agree.
-- **Hosted state:** the GitHub release and npm version exist with the expected identity; `latest` points to the intended version.
-- **Artifact:** the downloaded npm tarball passes its registry integrity check and contains the expected package name/version, exports, declarations, and native rule payload. Check these against the package and build configuration, not metadata alone.
-- **Provenance:** the published provenance associates the artifact with the expected repository, workflow, and source revision. Report unavailable evidence as a gap.
-
-Report each layer separately. Release labels, manifest versions, registry metadata, and a tarball hash alone do not establish complete publication. Do not claim byte-for-byte build reproducibility without checking it.
-
-## Recovery
-
-Inspect the exact run attempt, source SHA, release/tag, registry version, dist-tags, and package identity before proposing a repair. A fresh `publish` dispatch does not resume npm publication for an existing GitHub release: the npm job requires `release_created == 'true'` from that invocation.
+Inspect the exact run attempt, source SHA, release/tag, registry version, dist-tags, and package identity before proposing a repair. A fresh `publish` dispatch publishes only if that invocation reports `release_created == 'true'`; do not assume it resumes publication for an existing GitHub release.
 
 | Observed state                                 | Next action                                                                                                                          |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -46,8 +39,23 @@ Inspect the exact run attempt, source SHA, release/tag, registry version, dist-t
 
 Recovery approval must name the intended effects. It does not implicitly include retagging, unpublishing, protection changes, or credential changes.
 
-## Repository Protections
+### Repository protections
 
-- The [ruleset files](../.github/rulesets) are disabled import templates, not evidence of hosted enforcement.
-- After an authorized import or hosted edit, verify actual enforcement, target refs, required-check identity, review settings, and automation compatibility. The main template requires zero approving reviews; importing it does not require independent approval.
-- Local file edits do not update hosted settings. Apply changes only through an authorized import or hosted edit, then read back the resulting state.
+The [ruleset files](../../.github/rulesets) are disabled import templates, not evidence of hosted enforcement. Local file edits do not update hosted settings. Apply changes only through an authorized import or hosted edit.
+
+## Verify the result
+
+### Publication
+
+Record the run URL and attempt, operation, release version/tag, and release output SHA. Then compare:
+
+- **Source:** the reviewed candidate, resolved tag commit, and actual release output SHA agree.
+- **Hosted state:** the GitHub release and npm version exist with the expected identity; `latest` points to the intended version.
+- **Artifact:** the downloaded npm tarball passes its registry integrity check and contains the expected package name/version, exports, declarations, and native rule payload. Check these against the package and build configuration, not metadata alone.
+- **Provenance:** the published provenance associates the artifact with the expected repository, workflow, and source revision. Report unavailable evidence as a gap.
+
+Report each layer separately. Release labels, manifest versions, registry metadata, and a tarball hash alone do not establish complete publication. Do not claim byte-for-byte build reproducibility without checking it.
+
+### Repository protections
+
+After an authorized import or hosted edit, read back the resulting state and verify actual enforcement, target refs, required-check identity, review settings, and automation compatibility. The main template requires zero approving reviews; importing it does not require independent approval.
