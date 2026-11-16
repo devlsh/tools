@@ -1,9 +1,14 @@
+minimumReleaseAgeStrict: true
 verifyDepsBeforeRun: error
 
-allowBuilds:
-  '@ast-grep/cli': true
-  lefthook: true
-
 permissions:
+  '@ast-grep/cli':
+    build: true
+  lefthook:
+    build: true
   tsdown:
     skills: false
+
+skills:
+  dirs:
+    - .agents/skills
