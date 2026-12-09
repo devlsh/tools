@@ -50,27 +50,109 @@ export default defineConfig({
     'anti-slop/no-widen-then-assert': 'error',
     'anti-slop/require-readable-spacing': 'off',
     'anti-slop/require-safety-comment-for-type-assertion': 'error',
-    '@stylistic/object-curly-newline': [
+    '@stylistic/jsx-child-element-spacing': 'error',
+    '@stylistic/jsx-curly-brace-presence': [
       'error',
       {
-        ObjectExpression: {
-          minProperties: 2,
-          consistent: true,
+        props: 'never',
+        children: 'never',
+        propElementValues: 'always',
+      },
+    ],
+    '@stylistic/jsx-newline': [
+      'error',
+      {
+        prevent: true,
+        allowMultilines: true,
+      },
+    ],
+    '@stylistic/jsx-pascal-case': [
+      'error',
+      {
+        allowAllCaps: true,
+      },
+    ],
+    '@stylistic/jsx-self-closing-comp': [
+      'error',
+      {
+        component: true,
+        html: true,
+      },
+    ],
+    '@stylistic/jsx-shorthand-boolean': 'error',
+    '@stylistic/jsx-shorthand-fragment': 'error',
+    '@stylistic/lines-around-comment': [
+      'error',
+      {
+        beforeBlockComment: true,
+        beforeLineComment: true,
+        afterBlockComment: false,
+        afterLineComment: false,
+        allowBlockStart: true,
+        allowClassStart: true,
+        allowObjectStart: true,
+        allowArrayStart: true,
+        allowInterfaceStart: true,
+        allowTypeStart: true,
+        allowEnumStart: true,
+        allowModuleStart: true,
+        applyDefaultIgnorePatterns: true,
+        afterHashbangComment: false,
+      },
+    ],
+    '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterOverload: true }],
+    '@stylistic/list-style': [
+      'error',
+      {
+        singleLine: {
+          spacing: 'always',
         },
-        TSTypeLiteral: {
-          multiline: true,
-          consistent: true,
-        },
-        TSInterfaceBody: {
-          minProperties: 2,
-          consistent: true,
+        overrides: {
+          '[]': 'off',
+          '()': 'off',
+          '<>': 'off',
+          '{}': 'off',
+          ObjectExpression: {
+            singleLine: {
+              maxItems: 1,
+            },
+          },
+          TSTypeLiteral: {},
+          TSInterfaceBody: {
+            singleLine: {
+              maxItems: 1,
+            },
+          },
         },
       },
     ],
-    '@stylistic/object-property-newline': [
+    '@stylistic/max-len': [
       'error',
       {
-        allowAllPropertiesOnSameLine: true,
+        code: 140,
+        tabWidth: 2,
+        ignoreUrls: true,
+        ignoreStrings: true,
+        ignoreTemplateLiterals: true,
+        ignoreRegExpLiterals: true,
+      },
+    ],
+    '@stylistic/multiline-comment-style': ['error', 'starred-block'],
+    '@stylistic/no-confusing-arrow': ['error', { allowParens: false }],
+    '@stylistic/no-multiple-empty-lines': [
+      'error',
+      {
+        max: 1,
+        maxBOF: 0,
+        maxEOF: 0,
+      },
+    ],
+    '@stylistic/no-tabs': ['error', { allowIndentationTabs: false }],
+    '@stylistic/no-trailing-spaces': [
+      'error',
+      {
+        skipBlankLines: false,
+        ignoreComments: false,
       },
     ],
     '@stylistic/padding-line-between-statements': [
@@ -133,6 +215,30 @@ export default defineConfig({
         next: {
           selector:
             ':matches(TSDeclareFunction, FunctionDeclaration, ExportNamedDeclaration[declaration.type="TSDeclareFunction"], ExportNamedDeclaration[declaration.type="FunctionDeclaration"])',
+        },
+      },
+    ],
+    '@stylistic/quotes': [
+      'error',
+      'single',
+      {
+        ignoreStringLiterals: true,
+        allowTemplateLiterals: 'never',
+        avoidEscape: true,
+      },
+    ],
+    '@stylistic/spaced-comment': [
+      'error',
+      'always',
+      {
+        line: {
+          markers: ['/', '#'],
+          exceptions: ['-', '+'],
+        },
+        block: {
+          markers: ['!', '#', '#__PURE__', '@__PURE__'],
+          exceptions: ['*'],
+          balanced: true,
         },
       },
     ],
@@ -627,7 +733,14 @@ export default defineConfig({
         ignoreProperties: false,
       },
     ],
-    'typescript/no-misused-promises': 'error',
+    'typescript/no-misused-promises': [
+      'error',
+      {
+        checksConditionals: {
+          flagUnions: 'strict',
+        },
+      },
+    ],
     'typescript/no-non-null-asserted-nullish-coalescing': 'error',
     'typescript/no-non-null-assertion': 'error',
     'typescript/no-require-imports': 'error',
@@ -638,6 +751,7 @@ export default defineConfig({
     'typescript/no-unnecessary-type-assertion': 'error',
     'typescript/no-unnecessary-type-constraint': 'error',
     'typescript/no-unnecessary-type-conversion': 'error',
+    'typescript/no-unsafe-class-instance-assignment': 'error',
     'typescript/no-unsafe-enum-assignment': 'error',
     'typescript/no-unsafe-function-type': 'error',
     'typescript/no-unsafe-member-access': 'error',

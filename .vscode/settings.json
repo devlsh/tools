@@ -6,8 +6,6 @@
     "source.fixAll": "always"
   },
 
-  "astGrep.serverPath": "./node_modules/.bin/ast-grep",
-
   "oxc.enable": true,
   "editor.defaultFormatter": "oxc.oxc-vscode"
 }

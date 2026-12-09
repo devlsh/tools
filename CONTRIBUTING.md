@@ -26,13 +26,13 @@ Ask the maintainer to approve dependency versions before adding or updating them
 
 ## Checks
 
-Run typechecking, linting, ast-grep tests and scanning, and formatting checks:
+Run typechecking, linting, and formatting checks:
 
 ```sh
 pnpm check
 ```
 
-Apply automatic lint, ast-grep, and formatting fixes when needed:
+Apply automatic lint and formatting fixes when needed:
 
 ```sh
 pnpm fix:all
@@ -40,30 +40,9 @@ pnpm fix:all
 
 Inspect the diff, fix remaining findings, and rerun `pnpm check` until it passes. For documentation changes, check local links and anchors too.
 
-For ast-grep rule changes, add valid, invalid, and relevant nested cases in `ast-grep/tests`. After an intentional behavior change, update and format snapshots, then verify the tests and repository scan:
-
-```sh
-pnpm ast:test:update
-pnpm fmt 'ast-grep/tests/__snapshots__/*.yml'
-pnpm ast:test
-pnpm ast:scan
-```
-
-Review every changed snapshot and rerun `pnpm check` before submitting.
-
 For Oxlint rule or preset changes, exercise relevant consumer examples and describe the results in your PR.
 
 Retain the imported anti-slop test files only to stay synchronized with upstream. We do not run or extend them as a local test suite. `pnpm check` typechecks these files but does not execute them.
-
-## Snapshot Automation
-
-Maintainers can update snapshots through the [ast-grep workflow](.github/workflows/ast-rule-tests.yml):
-
-1. Merge the reviewed rule or fixture changes into the default branch.
-2. In Actions, select **ast rule tests**, choose the default branch, and click **Run workflow**.
-3. Check that generation, formatting, tests, and scanning pass.
-4. Review every snapshot in the resulting PR. If nothing changed, there is no PR.
-5. Approve pending validation workflows if prompted, and wait for required checks to pass before merging.
 
 ## Pull Requests
 

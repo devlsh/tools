@@ -5,7 +5,7 @@ Maintain the repository's agent documentation with one owner for each instructio
 ## Placement
 
 - Keep authority, repository defaults, task routes, and completion requirements in root [AGENTS.md](../AGENTS.md).
-- Keep this directory agent-only. Keep human-facing procedures in CONTRIBUTING and public behavior and examples in the root and rule-group READMEs.
+- Keep this directory agent-only. Keep human-facing procedures in CONTRIBUTING and public behavior and examples in the root README.
 - Use [index.md](index.md) for canonical-document discovery, [domain.md](domain.md) for vocabulary and decision routes, [verification.md](verification.md) for verification policy, and [issue-tracker.md](issue-tracker.md) for tracker operations.
 - Place task procedures under `how-to/`, lookup material under `reference/`, worked learning experiences under `tutorials/`, and reasoning under `explanation/`. Keep these directories flat. Use lowercase kebab-case filenames: verb phrases for procedures and tutorials, subjects for reference and explanation.
 - Treat `research/` and `plans/` as unmanaged. Keep their root ignore entries effective; standardization must not inspect or reorganize their contents.
