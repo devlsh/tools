@@ -90,7 +90,7 @@
     "@oxlint/plugins": ">=1.95.0",
     "@stylistic/eslint-plugin": ">=6.0.1",
     "oxfmt": ">=0.80.0",
-    "oxlint": ">=1.95.0",
+    "oxlint": ">=1.97.0",
     "oxlint-tsgolint": ">=7.0.2008"
   },
   "devEngines": {
