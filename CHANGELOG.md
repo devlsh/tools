@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/devlsh/tools/compare/v1.5.1...v1.5.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **oxlint:** support method properties in tagged value names ([9718f37](https://github.com/devlsh/tools/commit/9718f3770b3f50c50a1f4f6b132c8dc3a5d7965b))
+
 ## [1.5.1](https://github.com/devlsh/tools/compare/v1.5.0...v1.5.1) (2026-11-08)
 
 
