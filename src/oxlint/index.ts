@@ -50,7 +50,6 @@ export default defineConfig({
     'anti-slop/no-widen-then-assert': 'error',
     'anti-slop/require-readable-spacing': 'off',
     'anti-slop/require-safety-comment-for-type-assertion': 'error',
-    '@stylistic/jsx-child-element-spacing': 'error',
     '@stylistic/jsx-curly-brace-presence': [
       'error',
       {
