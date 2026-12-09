@@ -58,13 +58,6 @@ export default defineConfig({
         propElementValues: 'always',
       },
     ],
-    '@stylistic/jsx-newline': [
-      'error',
-      {
-        prevent: true,
-        allowMultilines: true,
-      },
-    ],
     '@stylistic/jsx-pascal-case': [
       'error',
       {
@@ -510,9 +503,7 @@ export default defineConfig({
     'import/no-self-import': 'error',
     'jsdoc/check-tag-names': 'error',
     'jsdoc/empty-tags': 'error',
-    'jsdoc/no-bad-blocks': 'error',
     'jsdoc/no-blank-blocks': ['error', { enableFixer: true }],
-    'jsdoc/require-hyphen-before-param-description': 'error',
     'jsdoc/require-param-name': 'error',
     'jsdoc/require-template-description': 'error',
     'jsdoc/require-throws-description': 'error',
