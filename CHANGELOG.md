@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/devlsh/tools/compare/v1.5.2...v1.6.0) (2026-12-09)
+
+
+### Features
+
+* **oxlint:** remove unsupported lint rules ([dfc537b](https://github.com/devlsh/tools/commit/dfc537b4b17a99e35451baf0764c560f5ebe3136))
+
 ## [1.5.2](https://github.com/devlsh/tools/compare/v1.5.1...v1.5.2) (2026-12-09)
 
 
